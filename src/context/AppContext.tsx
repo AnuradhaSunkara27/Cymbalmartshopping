@@ -25,8 +25,8 @@ interface AppContextType {
   updateEventField: <K extends keyof EventDetails>(field: K, value: EventDetails[K]) => void;
   shoppingList: ShoppingItem[];
   budgetSummary: BudgetSummary;
-  currentStep: 'form' | 'list' | 'checkout' | 'success';
-  setCurrentStep: (step: 'form' | 'list' | 'checkout' | 'success') => void;
+  currentStep: 'form' | 'list' | 'timeline' | 'checkout' | 'success';
+  setCurrentStep: (step: 'form' | 'list' | 'timeline' | 'checkout' | 'success') => void;
   
   // Shopping List Operations
   generatePlan: (customDetails?: EventDetails) => void;
@@ -76,7 +76,7 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [eventDetails, setEventDetails] = useState<EventDetails>(defaultEventDetails);
   const [shoppingList, setShoppingList] = useState<ShoppingItem[]>([]);
-  const [currentStep, setCurrentStep] = useState<'form' | 'list' | 'checkout' | 'success'>('form');
+  const [currentStep, setCurrentStep] = useState<'form' | 'list' | 'timeline' | 'checkout' | 'success'>('form');
   const [isChatOpen, setIsChatOpen] = useState<boolean>(false);
   const [isVoiceModalOpen, setIsVoiceModalOpen] = useState<boolean>(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);

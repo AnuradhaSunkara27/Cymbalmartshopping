@@ -32,6 +32,8 @@ export interface EventDetails {
   budget: number;
   date: string;
   specialRequests: string;
+  dietaryPreferences?: string[];
+  colorPalette?: string;
 }
 
 export interface Product {

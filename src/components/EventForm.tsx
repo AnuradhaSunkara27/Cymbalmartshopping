@@ -394,7 +394,7 @@ export const EventForm: React.FC = () => {
           {errors.date && <p className="text-xs text-rose-500 mt-1.5">{errors.date}</p>}
         </div>
 
-        {/* 5. Special Requests / Constraints */}
+        {/* 6. Special Requests / Constraints */}
         <div>
           <label htmlFor="specialRequestsInput" className="block text-sm font-bold text-slate-800 mb-2">
             6. Special Requests & Constraints
@@ -426,6 +426,37 @@ export const EventForm: React.FC = () => {
                 >
                   {isIncluded ? '✓ ' : '+ '}
                   {pill}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 7. Dietary & Allergy Preferences */}
+        <div>
+          <label className="block text-sm font-bold text-slate-800 mb-2">
+            7. Dietary & Allergy Requirements
+          </label>
+          <div className="flex flex-wrap items-center gap-2">
+            {['100% Vegetarian', 'Vegan Options', 'Gluten-Free', 'Nut-Free Safe', 'Kid-Friendly Mild', 'Halal Compliant'].map((pref) => {
+              const isSelected = (eventDetails.dietaryPreferences || []).includes(pref);
+              return (
+                <button
+                  key={pref}
+                  type="button"
+                  onClick={() => {
+                    const current = eventDetails.dietaryPreferences || [];
+                    const next = isSelected ? current.filter((p) => p !== pref) : [...current, pref];
+                    updateEventField('dietaryPreferences', next);
+                  }}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+                    isSelected
+                      ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+                      : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+                  }`}
+                >
+                  {isSelected ? '✓ ' : '+ '}
+                  {pref}
                 </button>
               );
             })}

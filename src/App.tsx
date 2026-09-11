@@ -3,6 +3,7 @@ import { AppProvider, useApp } from './context/AppContext';
 import { Header } from './components/Header';
 import { EventForm } from './components/EventForm';
 import { ShoppingList } from './components/ShoppingList';
+import { PartyTimeline } from './components/PartyTimeline';
 import { FinalPlan } from './components/FinalPlan';
 import { OrderSuccessModal } from './components/OrderSuccessModal';
 import { Chatbot } from './components/Chatbot';
@@ -15,9 +16,10 @@ const MainContent: React.FC = () => {
   const { currentStep } = useApp();
 
   return (
-    <main className="min-h-[calc(100vh-80px)] pb-16 flex-1">
+    <main className="min-h-[calc(100vh-80px)] pb-16 flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
       {currentStep === 'form' && <EventForm />}
       {currentStep === 'list' && <ShoppingList />}
+      {currentStep === 'timeline' && <PartyTimeline />}
       {(currentStep === 'checkout' || currentStep === 'success') && <FinalPlan />}
       <OrderSuccessModal />
       <Chatbot />

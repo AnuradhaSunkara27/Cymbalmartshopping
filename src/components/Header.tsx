@@ -51,7 +51,7 @@ export const Header: React.FC = () => {
           <nav className="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl border border-slate-200/80">
             <button
               onClick={() => setCurrentStep('form')}
-              className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 currentStep === 'form'
                   ? 'bg-white text-cymbal-700 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
@@ -64,7 +64,7 @@ export const Header: React.FC = () => {
                 if (shoppingList.length > 0) setCurrentStep('list');
               }}
               disabled={shoppingList.length === 0}
-              className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 currentStep === 'list'
                   ? 'bg-white text-cymbal-700 shadow-sm'
                   : shoppingList.length > 0
@@ -76,10 +76,25 @@ export const Header: React.FC = () => {
             </button>
             <button
               onClick={() => {
+                if (shoppingList.length > 0) setCurrentStep('timeline');
+              }}
+              disabled={shoppingList.length === 0}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                currentStep === 'timeline'
+                  ? 'bg-white text-cymbal-700 shadow-sm'
+                  : shoppingList.length > 0
+                  ? 'text-slate-600 hover:text-slate-900'
+                  : 'text-slate-400 cursor-not-allowed'
+              }`}
+            >
+              3. Host Timeline
+            </button>
+            <button
+              onClick={() => {
                 if (shoppingList.length > 0) setCurrentStep('checkout');
               }}
               disabled={shoppingList.length === 0}
-              className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 currentStep === 'checkout' || currentStep === 'success'
                   ? 'bg-white text-cymbal-700 shadow-sm'
                   : shoppingList.length > 0
@@ -87,7 +102,7 @@ export const Header: React.FC = () => {
                   : 'text-slate-400 cursor-not-allowed'
               }`}
             >
-              3. Finalize & Review
+              4. Finalize & Review
             </button>
           </nav>
 
