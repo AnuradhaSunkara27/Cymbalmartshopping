@@ -46,10 +46,10 @@ graph TD
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/AnuradhaSunkara27/CymbalMart-Shopping-Agent.git
+git clone https://github.com/AnuradhaSunkara27/project.git
 
 # 2. Navigate to project directory
-cd CymbalMart-Shopping-Agent
+cd project
 
 # 3. Install dependencies
 npm install
