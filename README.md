@@ -46,10 +46,10 @@ graph TD
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/AnuradhaSunkara27/project.git
+git clone https://github.com/AnuradhaSunkara27/Cymbalmartshopping.git
 
 # 2. Navigate to project directory
-cd project
+cd Cymbalmartshopping
 
 # 3. Install dependencies
 npm install
